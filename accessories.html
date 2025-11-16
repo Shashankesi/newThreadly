@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessories Collection - Threadly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .category-wrapper { max-width: 1400px; margin: 100px auto 3rem; padding: 0 2rem; }
+    .category-header { background: linear-gradient(135deg, #9c27b0 0%, #c2185b 100%); color: #fff; padding: 3rem 2rem; border-radius: 12px; margin-bottom: 3rem; text-align: center; }
+    .category-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+    .sort-select { padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem; }
+    @media (max-width: 768px) {
+      .category-header h1 { font-size: 2rem; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .sort-select { width: 100%; }
+    }
+  </style>
+  <script src="https://sql.js.org/dist/sql-wasm.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo" title="Threadly Home">
+    <img src="image/threadly.png" alt="Threadly Logo">
+  </a>
+  <div class="nav-center">
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="men.html">Men</a>
+      <a href="women.html">Women</a>
+      <a href="accessories.html" class="active">Accessories</a>
+    </nav>
+    <form class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button type="submit" title="Search"><i class="fas fa-search"></i></button>
+    </form>
+  </div>
+  <div class="nav-right">
+    <div class="nav-icons">
+      <a href="wishlist.html" class="wishlist-btn" title="Wishlist">
+        <i class="fas fa-heart"></i>
+        <span class="wishlist-count">0</span>
+      </a>
+      <a href="cart-new.html" class="cart-icon" title="Shopping Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartItemCount">0</span>
+      </a>
+    </div>
+    <div class="auth-buttons" id="authButtons">
+      <a href="signin-enhanced.html" class="btn-signin">Sign In</a>
+      <a href="signup-enhanced.html" class="btn-signup">Sign Up</a>
+    </div>
+    <div class="user-info hidden" id="userInfo"></div>
+  </div>
+</header>
+
+<div class="category-wrapper">
+  <div class="category-header">
+    <h1>Accessories Collection</h1>
+    <p>Complete your look with our premium accessories</p>
+  </div>
+
+  <div class="toolbar">
+    <div id="resultsCount"></div>
+    <select class="sort-select" id="sortDropdown" title="Sort products">
+      <option value="">Sort By</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="rating">Highest Rated</option>
+    </select>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</div>
+
+<div id="popup">Item added to cart!</div>
+
+<footer class="ck-footer">
+  <div class="footer-columns">
+    <div class="column">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="#">Deals</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+    <div class="column subscribe">
+      <h3>Newsletter</h3>
+      <form class="subscribe-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Threadly. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/database.js"></script>
+<script src="js/script.js"></script>
+<script src="js/main.js"></script>
+<script>
+  let accessoriesProducts = [];
+  let filteredProducts = [];
+
+  function initAccessoriesCategory() {
+    console.log('Initializing accessories category...');
+    console.log('PRODUCTS object:', typeof PRODUCTS !== 'undefined' ? PRODUCTS : 'undefined');
+    
+    updateUserInfo();
+    updateCartIconCount();
+    
+    // Check if PRODUCTS is available
+    if (typeof PRODUCTS !== 'undefined' && PRODUCTS.accessories) {
+      accessoriesProducts = PRODUCTS.accessories;
+      console.log('Found', accessoriesProducts.length, 'accessories products');
+    } else {
+      console.error('PRODUCTS object or accessories category not found');
+      accessoriesProducts = [];
+    }
+    
+    filteredProducts = [...accessoriesProducts];
+    
+    document.getElementById('resultsCount').textContent = `Showing ${accessoriesProducts.length} products`;
+    
+    // Use the renderProducts function from script.js
+    if (typeof renderProducts === 'function') {
+      renderProducts(filteredProducts, 'productGrid');
+    } else {
+      console.error('renderProducts function not available');
+      // Fallback: simple product display
+      const grid = document.getElementById('productGrid');
+      if (grid && filteredProducts.length > 0) {
+        grid.innerHTML = filteredProducts.map(product => `
+          <div class="product-card">
+            <img src="${product.image}" alt="${product.name}" style="width:100%; height:200px; object-fit:cover;">
+            <h3>${product.name}</h3>
+            <p>₹${product.price}</p>
+            <button onclick="addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')})">Add to Cart</button>
+          </div>
+        `).join('');
+      }
+    }
+    
+    document.getElementById('sortDropdown').addEventListener('change', applySort);
+    
+    document.querySelector('.search-bar').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const term = document.getElementById('searchInput').value;
+      if (term) {
+        filteredProducts = accessoriesProducts.filter(p => 
+          p.name.toLowerCase().includes(term.toLowerCase()) ||
+          p.description.toLowerCase().includes(term.toLowerCase())
+        );
+        document.getElementById('resultsCount').textContent = `Showing ${filteredProducts.length} products`;
+        renderProducts(filteredProducts, 'productGrid');
+      }
+    });
+  }
+
+  function applySort() {
+    const sortValue = document.getElementById('sortDropdown').value;
+    let sorted = [...filteredProducts];
+
+    switch(sortValue) {
+      case 'price-asc':
+        sorted.sort((a, b) => a.price - b.price);
+        break;
+      case 'price-desc':
+        sorted.sort((a, b) => b.price - a.price);
+        break;
+      case 'rating':
+        sorted.sort((a, b) => b.rating - a.rating);
+        break;
+    }
+
+    renderProducts(sorted, 'productGrid');
+  }
+
+  // Ensure PRODUCTS is loaded before initializing
+  function ensureDataLoaded() {
+    if (typeof PRODUCTS !== 'undefined' && PRODUCTS.accessories) {
+      console.log('PRODUCTS loaded successfully');
+      initAccessoriesCategory();
+    } else {
+      console.log('PRODUCTS not ready, retrying...');
+      setTimeout(ensureDataLoaded, 100);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', ensureDataLoaded);
+</script>
+
+</body>
+</html>

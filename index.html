@@ -1,218 +1,307 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Threadly – Fashion for You</title>
-  
-  
-  <link rel="stylesheet" href="css/style.css" />
-  <script defer src="js/script.js"></script>
-
-
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Threadly - Premium Fashion Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://sql.js.org/dist/sql-wasm.js"></script>
 </head>
 <body>
 
- 
-  <header class="navbar">
-    <a href="#" class="logo">
-      <img src="image/threadly.png" alt="Threadly Logo" />
-    </a>
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="index.html" class="logo" title="Threadly Home">
+    <img src="image/threadly.png" alt="Threadly Logo">
+  </a>
+  <div class="nav-center">
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="men.html">Men</a>
+      <a href="women.html">Women</a>
+      <a href="accessories.html">Accessories</a>
+    </nav>
+    <form class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button type="submit" title="Search"><i class="fas fa-search"></i></button>
+    </form>
+  </div>
+  <div class="nav-right">
+    <div class="nav-icons">
+      <a href="wishlist.html" class="wishlist-btn" title="Wishlist">
+        <i class="fas fa-heart"></i>
+        <span class="wishlist-count">0</span>
+      </a>
+      <a href="cart-new.html" class="cart-icon" title="Shopping Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartItemCount">0</span>
+      </a>
+    </div>
+    <div class="auth-buttons" id="authButtons">
+      <a href="signin-enhanced.html" class="btn-signin">Sign In</a>
+      <a href="signup-enhanced.html" class="btn-signup">Sign Up</a>
+    </div>
+    <div class="user-info hidden" id="userInfo"></div>
+  </div>
+</header>
 
-    <div class="nav-center">
-      <nav class="nav-links">
-        <a href="#">Home</a>
-        <a href="men.html">Men</a>
-        <a href="women.html">Women</a>
-        <a href="#">Accessories</a>
-      </nav>
+<!-- PROMOTIONAL BANNER -->
+<section class="promo-top-banner">
+  <div class="promo-content">
+    <span class="promo-icon">🎉</span>
+    <h2>Welcome to Threadly!</h2>
+    <p>Get <strong>20% OFF</strong> on your first order with code <strong>FIRST20</strong></p>
+    <span class="promo-details">Free shipping on orders over ₹999 | Easy returns within 30 days</span>
+  </div>
+</section>
 
-      <form class="search-bar">
-        <input type="text" placeholder="Search..." />
-        <button type="submit"><i class="ri-search-line"></i></button>
+<!-- HERO SLIDER -->
+<section class="hero-section">
+  <div class="hero-slider" id="heroSlider">
+    <div class="hero-slide active">
+      <img src="image/hero2.jpg" alt="Summer Collection">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Summer Collection 2025</h1>
+        <p>Discover the latest trending fashion</p>
+        <a href="products.html" class="btn-hero">Shop Now</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="image/hero1.webp" alt="Flash Sale">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Flash Sale - Up to 50% Off</h1>
+        <p>Limited time offer - Shop before stocks run out</p>
+        <a href="products.html" class="btn-hero">View Deals</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="image/hero3.jpg" alt="New Arrivals">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>New Arrivals Every Week</h1>
+        <p>Be the first to wear the latest styles</p>
+        <a href="products.html" class="btn-hero">Explore</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="image/hero4.jpg" alt="Premium Quality">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Premium Quality Fashion</h1>
+        <p>Handpicked items for the style-conscious</p>
+        <a href="products.html" class="btn-hero">Discover</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="image/hero5.jpg" alt="Accessories">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Complete Your Look</h1>
+        <p>Stunning accessories for every occasion</p>
+        <a href="accessories.html" class="btn-hero">Shop Accessories</a>
+      </div>
+    </div>
+  </div>
+  <button class="slider-nav prev" id="prevSlide" title="Previous slide"><i class="fas fa-chevron-left"></i></button>
+  <button class="slider-nav next" id="nextSlide" title="Next slide"><i class="fas fa-chevron-right"></i></button>
+  <div class="slider-dots" id="sliderDots"></div>
+</section>
+
+<!-- PROMOTIONAL BANNERS -->
+<section class="promo-banners">
+  <div class="promo-banner promo-banner-1">
+    <div class="promo-content">
+      <h3>Free Shipping</h3>
+      <p>On orders over ₹999</p>
+    </div>
+  </div>
+  <div class="promo-banner promo-banner-2">
+    <div class="promo-content">
+      <h3>24/7 Support</h3>
+      <p>Customer service available</p>
+    </div>
+  </div>
+  <div class="promo-banner promo-banner-3">
+    <div class="promo-content">
+      <h3>Easy Returns</h3>
+      <p>30-day return policy</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLASH SALE -->
+<section class="flash-sale-section">
+  <div class="flash-header">
+    <h2>⚡ Flash Sale</h2>
+    <div class="countdown-timer">
+      <div class="countdown-item">
+        <span id="days">02</span>
+        <p>Days</p>
+      </div>
+      <div class="countdown-item">
+        <span id="hours">12</span>
+        <p>Hours</p>
+      </div>
+      <div class="countdown-item">
+        <span id="minutes">45</span>
+        <p>Minutes</p>
+      </div>
+      <div class="countdown-item">
+        <span id="seconds">09</span>
+        <p>Seconds</p>
+      </div>
+    </div>
+  </div>
+  <div class="flash-sale-products" id="flashSaleGrid"></div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-products">
+  <div class="section-header">
+    <h2>🌟 Featured Products</h2>
+    <a href="products.html" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- TRENDING PRODUCTS -->
+<section class="trending-products">
+  <div class="section-header">
+    <h2>🔥 Trending Now</h2>
+    <a href="products.html" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="product-scroll-container">
+    <div class="product-scroll-grid" id="trendingGrid"></div>
+  </div>
+</section>
+
+<!-- BRAND SHOWCASE -->
+<section class="brand-showcase">
+  <h2>Shop by Brand</h2>
+  <div class="brand-grid">
+    <div class="brand-item">
+      <div class="brand-logo">Nike</div>
+      <p>Athletic Wear</p>
+    </div>
+    <div class="brand-item">
+      <div class="brand-logo">Adidas</div>
+      <p>Sports Fashion</p>
+    </div>
+    <div class="brand-item">
+      <div class="brand-logo">Zara</div>
+      <p>Trendy Styles</p>
+    </div>
+    <div class="brand-item">
+      <div class="brand-logo">H&M</div>
+      <p>Affordable Fashion</p>
+    </div>
+    <div class="brand-item">
+      <div class="brand-logo">Uniqlo</div>
+      <p>Quality Basics</p>
+    </div>
+    <div class="brand-item">
+      <div class="brand-logo">Levi's</div>
+      <p>Denim Experts</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <h2>What Our Customers Say</h2>
+  <div class="testimonial-slider">
+    <div class="testimonial active">
+      <div class="testimonial-content">
+        <p>"Amazing quality and fast delivery! I'm impressed with the customer service."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1494790108755-2616b612b665?w=60&h=60&fit=crop&crop=face" alt="Customer">
+          <div>
+            <strong>Sarah Johnson</strong>
+            <span>Verified Buyer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-content">
+        <p>"Love the variety and style options. Threadly has become my go-to fashion store!"</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face" alt="Customer">
+          <div>
+            <strong>Mike Chen</strong>
+            <span>Verified Buyer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-content">
+        <p>"Excellent shopping experience! The clothes fit perfectly and look exactly as advertised."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&h=60&fit=crop&crop=face" alt="Customer">
+          <div>
+            <strong>Emily Davis</strong>
+            <span>Verified Buyer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POPUP -->
+<div id="popup">Item added to cart!</div>
+
+<!-- FOOTER -->
+<footer class="ck-footer">
+  <div class="footer-columns">
+    <div class="column">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="products.html">All Products</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="support.html">Contact Us</a></li>
+        <li><a href="support.html#returns">Returns</a></li>
+        <li><a href="support.html#faqs">FAQs</a></li>
+        <li><a href="support.html#shipping">Shipping Info</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="company.html">About Us</a></li>
+        <li><a href="company.html#privacy">Privacy Policy</a></li>
+        <li><a href="company.html#terms">Terms of Service</a></li>
+        <li><a href="company.html#blog">Blog</a></li>
+      </ul>
+    </div>
+    <div class="column subscribe">
+      <h3>Newsletter</h3>
+      <form class="subscribe-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
       </form>
-
-      <div class="nav-icons">
-        <a href="cart.html" class="cart-icon">🛒 <span id="cartItemCount">0</span></a>
-      </div>
+      <p class="newsletter-note">Get exclusive deals & updates</p>
     </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Threadly. All rights reserved.</p>
+  </div>
+</footer>
 
-   
-    <div class="user-info" id="userInfo"></div>
-
-    
-    <div class="modal" id="authModal">
-      <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
-        <h2>Welcome to Threadly</h2>
-        <p>Please choose an option:</p>
-        <div class="auth-buttons">
-          <a href="signin.html"><button>Sign In</button></a>
-          <a href="signup.html"><button>Sign Up</button></a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  
-  <section class="hero-slider">
-    <div class="slide active">
-      <img src="image/hero2.jpg" alt="Hero 1" />
-      <div class="hero-content">
-        <h1>New Season, New Style</h1>
-        <p>Shop the latest arrivals now</p>
-        <button class="shop-btn">Explore</button>
-      </div>
-    </div>
-    <div class="slide">
-      <img src="image/hero1.webp" alt="Hero 2" />
-      <div class="hero-content">
-        <h1>Modern. Minimal. Yours.</h1>
-        <p>Elevate your wardrobe</p>
-        <button class="shop-btn">View Collection</button>
-      </div>
-    </div>
-    <div class="slide">
-      <img src="image/hero3.jpg" alt="Hero 3" />
-      <div class="hero-content">
-        <h1>Bold Styles for Everyone</h1>
-        <p>Unisex and inclusive fashion</p>
-        <button class="shop-btn">Discover</button>
-      </div>
-    </div>
-    <div class="slide">
-      <img src="image/hero4.jpg" alt="Hero 4" />
-      <div class="hero-content">
-        <h1>Fresh Fits, Daily</h1>
-        <p>Outfits curated just for you</p>
-        <button class="shop-btn">Shop Now</button>
-      </div>
-    </div>
-    <div class="slide">
-      <img src="image/hero5.jpg" alt="Hero 5" />
-      <div class="hero-content">
-        <h1>Effortless Essentials</h1>
-        <p>Everyday pieces you’ll love</p>
-        <button class="shop-btn">See More</button>
-      </div>
-    </div>
-    <div class="slide">
-      <img src="image/hero2.jpg" alt="Hero 6" />
-      <div class="hero-content">
-        <h1>Street Meets Chic</h1>
-        <p>Style that speaks confidence</p>
-        <button class="shop-btn">View Lookbook</button>
-      </div>
-    </div>
-
-    <div class="slider-controls">
-      <span class="prev">&#10094;</span>
-      <span class="next">&#10095;</span>
-    </div>
-  </section>
-
-  
-  <section class="categories">
-    <h2>Shop by Category</h2>
-    <div class="category-grid">
-      <div class="category-card">
-        <img src="image/team_03.jpg" alt="Men's Wear" />
-        <h3>Men</h3>
-      </div>
-      <div class="category-card">
-        <img src="image/team_02.jpg" alt="Women's Wear" />
-        <h3>Women</h3>
-      </div>
-      <div class="category-card">
-        <img src="image/e.jpg" alt="Accessories" />
-        <h3>Accessories</h3>
-      </div>
-    </div>
-  </section>
-
-
-  <div id="popup">Item added to cart!</div>
-
-  <!-- Products Section -->
-  <section class="products">
-    <h2>Featured Products</h2>
-    <div class="product-grid" id="productGrid">
-      
-    </div>
-  </section>
-
-
-  <footer class="ck-footer">
-    <div class="footer-columns">
-      <div class="column">
-        <h3>Promotions</h3>
-        <ul>
-          <li><a href="#">Gift Cards</a></li>
-          <li><a href="#">Stores</a></li>
-          <li><a href="#">Store Directory</a></li>
-          <li><a href="#">Loyalty Program</a></li>
-          <li><a href="#">Klarna</a></li>
-          <li><a href="#">Cash App Afterpay</a></li>
-          <li><a href="#">First Responder Discount</a></li>
-        </ul>
-      </div>
-      <div class="column">
-        <h3>Help</h3>
-        <ul>
-          <li><a href="#">Customer Service</a></li>
-          <li><a href="#">FAQs</a></li>
-          <li><a href="#">Contact Us</a></li>
-          <li><a href="#">Track Order</a></li>
-          <li><a href="#">Returns</a></li>
-          <li><a href="#">Shipping</a></li>
-          <li><a href="#">Accessibility</a></li>
-        </ul>
-      </div>
-      <div class="column">
-        <h3>About</h3>
-        <ul>
-          <li><a href="#">About Us</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Privacy Commitment</a></li>
-          <li><a href="#">Sustainability</a></li>
-        </ul>
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="#">Our Jeans</a></li>
-          <li><a href="#">#MYTHREADLY</a></li>
-        </ul>
-      </div>
-      <div class="column subscribe">
-        <h3>Sign Up & Save 10%</h3>
-        <p>Subscribe for updates, promotions and new drops.</p>
-        <form class="subscribe-form">
-          <input type="email" placeholder="Your email" required />
-          <button type="submit">Get 10% Off</button>
-        </form>
-        <p class="mobile-signup">
-          Text JOIN to 225846 for free shipping. <br />
-          <small><a href="#">Details</a></small>
-        </p>
-        <div class="social-icons">
-          <a href="#"><i class="ri-instagram-line"></i></a>
-          <a href="#"><i class="ri-tiktok-line"></i></a>
-          <a href="#"><i class="ri-facebook-line"></i></a>
-          <a href="#"><i class="ri-twitter-x-line"></i></a>
-          <a href="#"><i class="ri-pinterest-line"></i></a>
-          <a href="#"><i class="ri-youtube-line"></i></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>
-        © 2025 Threadly. All rights reserved. | <a href="#">Privacy Policy</a> |
-        <a href="#">Terms</a> | <a href="#">Do Not Sell My Info</a>
-      </p>
-    </div>
-  </footer>
-
+<script src="js/data.js"></script>
+<script src="js/database.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

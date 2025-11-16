@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support - Threadly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/support.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="index.html" class="logo" title="Threadly Home">
+    <img src="image/threadly.png" alt="Threadly Logo">
+  </a>
+  <div class="nav-center">
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="men.html">Men</a>
+      <a href="women.html">Women</a>
+      <a href="accessories.html">Accessories</a>
+    </nav>
+    <form class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button type="submit" title="Search"><i class="fas fa-search"></i></button>
+    </form>
+  </div>
+  <div class="nav-right">
+    <div class="nav-icons">
+      <a href="wishlist.html" class="wishlist-btn" title="Wishlist">
+        <i class="fas fa-heart"></i>
+        <span class="wishlist-count">0</span>
+      </a>
+      <a href="cart-new.html" class="cart-icon" title="Shopping Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartItemCount">0</span>
+      </a>
+    </div>
+    <div class="auth-buttons" id="authButtons">
+      <a href="signin-enhanced.html" class="btn-signin">Sign In</a>
+      <a href="signup-enhanced.html" class="btn-signup">Sign Up</a>
+    </div>
+    <div class="user-info hidden" id="userInfo"></div>
+  </div>
+</header>
+
+<!-- HERO SECTION FOR SUPPORT -->
+<section class="support-hero">
+  <div class="support-hero-content">
+    <h1>How Can We Help?</h1>
+    <p>Find answers and solutions for all your Threadly questions</p>
+    <form class="support-search-bar">
+      <input type="text" id="supportSearchInput" placeholder="Search for help...">
+      <button type="submit" title="Search"><i class="fas fa-search"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- SUPPORT CATEGORIES -->
+<section class="support-categories">
+  <div class="categories-container">
+    <div class="category-card" onclick="scrollToSection('contact')">
+      <div class="category-icon">
+        <i class="fas fa-envelope"></i>
+      </div>
+      <h3>Contact Us</h3>
+      <p>Get in touch with our support team</p>
+    </div>
+    <div class="category-card" onclick="scrollToSection('returns')">
+      <div class="category-icon">
+        <i class="fas fa-undo"></i>
+      </div>
+      <h3>Returns & Refunds</h3>
+      <p>Learn about our return policy</p>
+    </div>
+    <div class="category-card" onclick="scrollToSection('faqs')">
+      <div class="category-icon">
+        <i class="fas fa-question-circle"></i>
+      </div>
+      <h3>FAQs</h3>
+      <p>Frequently asked questions</p>
+    </div>
+    <div class="category-card" onclick="scrollToSection('shipping')">
+      <div class="category-icon">
+        <i class="fas fa-truck"></i>
+      </div>
+      <h3>Shipping Info</h3>
+      <p>Delivery and tracking information</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT US SECTION -->
+<section class="support-section" id="contact">
+  <div class="section-container">
+    <h2>Contact Us</h2>
+    <p class="section-subtitle">We're here to help! Reach out to us through any of these channels</p>
+    
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">
+          <i class="fas fa-phone"></i>
+        </div>
+        <h3>Phone Support</h3>
+        <p>Available Monday - Friday, 9 AM - 6 PM</p>
+        <a href="tel:+91-1800-123-4567" class="contact-link">
+          <i class="fas fa-phone-alt"></i> +91 1800-123-4567
+        </a>
+      </div>
+      
+      <div class="contact-card">
+        <div class="contact-icon">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <h3>Email Support</h3>
+        <p>We'll respond within 24 hours</p>
+        <a href="mailto:support@threadly.com" class="contact-link">
+          <i class="fas fa-paper-plane"></i> support@threadly.com
+        </a>
+      </div>
+      
+      <div class="contact-card">
+        <div class="contact-icon">
+          <i class="fas fa-comments"></i>
+        </div>
+        <h3>Live Chat</h3>
+        <p>Instant chat support available</p>
+        <button class="contact-link" onclick="initiateLiveChat()">
+          <i class="fas fa-chat-dots"></i> Start Chat
+        </button>
+      </div>
+      
+      <div class="contact-card">
+        <div class="contact-icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <h3>Visit Us</h3>
+        <p>123 Fashion Street, New Delhi</p>
+        <a href="#" class="contact-link">
+          <i class="fas fa-location-dot"></i> Get Directions
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form-container">
+      <h3>Send us a message</h3>
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="phone">Phone Number (Optional)</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+        
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject" required>
+            <option value="">Select a topic</option>
+            <option value="order">Order Issues</option>
+            <option value="returns">Returns & Refunds</option>
+            <option value="shipping">Shipping & Delivery</option>
+            <option value="product">Product Quality</option>
+            <option value="account">Account Issues</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        
+        <button type="submit" class="btn-submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- RETURNS & REFUNDS SECTION -->
+<section class="support-section" id="returns">
+  <div class="section-container">
+    <h2>Returns & Refunds</h2>
+    <p class="section-subtitle">Our hassle-free return policy</p>
+    
+    <div class="returns-content">
+      <div class="returns-policy">
+        <h3>Return Policy</h3>
+        <div class="policy-item">
+          <h4><i class="fas fa-check-circle"></i> 30-Day Easy Returns</h4>
+          <p>Return items within 30 days of purchase for any reason. No questions asked!</p>
+        </div>
+        
+        <div class="policy-item">
+          <h4><i class="fas fa-check-circle"></i> Free Return Shipping</h4>
+          <p>We provide prepaid return labels for most orders. Shipping is on us!</p>
+        </div>
+        
+        <div class="policy-item">
+          <h4><i class="fas fa-check-circle"></i> Full Refunds</h4>
+          <p>Get full refunds within 5-7 business days after we receive your return.</p>
+        </div>
+        
+        <div class="policy-item">
+          <h4><i class="fas fa-check-circle"></i> Original Condition</h4>
+          <p>Items must be unworn, unwashed, and in original packaging for full refund.</p>
+        </div>
+      </div>
+      
+      <div class="return-process">
+        <h3>How to Return</h3>
+        <div class="process-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h4>Initiate Return</h4>
+            <p>Go to your orders and select the item you want to return</p>
+          </div>
+          
+          <div class="step">
+            <div class="step-number">2</div>
+            <h4>Get Label</h4>
+            <p>Print the prepaid return label we send you</p>
+          </div>
+          
+          <div class="step">
+            <div class="step-number">3</div>
+            <h4>Ship It Back</h4>
+            <p>Package the item and drop it at any pickup location</p>
+          </div>
+          
+          <div class="step">
+            <div class="step-number">4</div>
+            <h4>Get Refund</h4>
+            <p>Receive your refund 5-7 days after delivery</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQs SECTION -->
+<section class="support-section" id="faqs">
+  <div class="section-container">
+    <h2>Frequently Asked Questions</h2>
+    <p class="section-subtitle">Quick answers to common questions</p>
+    
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>How can I track my order?</h4>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>You can track your order in real-time by logging into your account and clicking on "My Orders". You'll also receive email updates with tracking information.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>What payment methods do you accept?</h4>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>We accept all major credit cards, debit cards, UPI, net banking, and cash on delivery. All payments are secure and encrypted.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Are there any hidden charges?</h4>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>No, the price shown at checkout includes all taxes and charges. Shipping is free on orders over ₹999, and any applicable charges are clearly displayed.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Can I cancel my order?</h4>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>You can cancel orders before they ship. Once shipped, you can initiate a return for a full refund. Contact support for immediate assistance.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Do you have size charts?</h4>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Yes! Each product page includes a detailed size chart. We recommend checking the chart before ordering to ensure the perfect fit.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>What's your exchange policy?</h4>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>We don't offer direct exchanges, but you can return an item and place a new order. We'll refund your original order quickly so you can make a new purchase.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHIPPING INFO SECTION -->
+<section class="support-section" id="shipping">
+  <div class="section-container">
+    <h2>Shipping Information</h2>
+    <p class="section-subtitle">Delivery details and tracking</p>
+    
+    <div class="shipping-info">
+      <div class="shipping-card">
+        <h3><i class="fas fa-rocket"></i> Express Delivery</h3>
+        <p><strong>Coverage:</strong> Metro cities</p>
+        <p><strong>Time:</strong> 1-2 business days</p>
+        <p><strong>Cost:</strong> ₹99</p>
+      </div>
+      
+      <div class="shipping-card">
+        <h3><i class="fas fa-box"></i> Standard Delivery</h3>
+        <p><strong>Coverage:</strong> All India</p>
+        <p><strong>Time:</strong> 3-7 business days</p>
+        <p><strong>Cost:</strong> Free on orders over ₹999</p>
+      </div>
+      
+      <div class="shipping-card">
+        <h3><i class="fas fa-truck"></i> Cash on Delivery</h3>
+        <p><strong>Coverage:</strong> Major cities</p>
+        <p><strong>Time:</strong> 3-7 business days</p>
+        <p><strong>Cost:</strong> ₹40</p>
+      </div>
+    </div>
+
+    <div class="shipping-faq">
+      <h3>Shipping FAQs</h3>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Do you deliver internationally?</h4>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Currently, we deliver only within India. International shipping coming soon!</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>What if my item is damaged?</h4>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Report damage within 24 hours of delivery. We'll arrange a replacement or full refund immediately.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ck-footer">
+  <div class="footer-columns">
+    <div class="column">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="products.html">All Products</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="support.html">Contact Us</a></li>
+        <li><a href="support.html#returns">Returns</a></li>
+        <li><a href="support.html#faqs">FAQs</a></li>
+        <li><a href="support.html#shipping">Shipping Info</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="company.html">About Us</a></li>
+        <li><a href="company.html#privacy">Privacy Policy</a></li>
+        <li><a href="company.html#terms">Terms of Service</a></li>
+        <li><a href="company.html#blog">Blog</a></li>
+      </ul>
+    </div>
+    <div class="column subscribe">
+      <h3>Newsletter</h3>
+      <form class="subscribe-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="newsletter-note">Get exclusive deals & updates</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Threadly. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- POPUP -->
+<div id="popup">Message sent successfully!</div>
+
+<script src="js/data.js"></script>
+<script src="js/database.js"></script>
+<script src="js/main.js"></script>
+<script src="js/support.js"></script>
+</body>
+</html>

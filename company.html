@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Threadly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/company.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="index.html" class="logo" title="Threadly Home">
+    <img src="image/threadly.png" alt="Threadly Logo">
+  </a>
+  <div class="nav-center">
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="men.html">Men</a>
+      <a href="women.html">Women</a>
+      <a href="accessories.html">Accessories</a>
+    </nav>
+    <form class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button type="submit" title="Search"><i class="fas fa-search"></i></button>
+    </form>
+  </div>
+  <div class="nav-right">
+    <div class="nav-icons">
+      <a href="wishlist.html" class="wishlist-btn" title="Wishlist">
+        <i class="fas fa-heart"></i>
+        <span class="wishlist-count">0</span>
+      </a>
+      <a href="cart-new.html" class="cart-icon" title="Shopping Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartItemCount">0</span>
+      </a>
+    </div>
+    <div class="auth-buttons" id="authButtons">
+      <a href="signin-enhanced.html" class="btn-signin">Sign In</a>
+      <a href="signup-enhanced.html" class="btn-signup">Sign Up</a>
+    </div>
+    <div class="user-info hidden" id="userInfo"></div>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="company-hero">
+  <div class="company-hero-content">
+    <h1>About Threadly</h1>
+    <p>Revolutionizing Fashion, One Thread at a Time</p>
+  </div>
+</section>
+
+<!-- ABOUT US SECTION -->
+<section class="company-section" id="about">
+  <div class="section-container">
+    <h2>Our Story</h2>
+    
+    <div class="story-content">
+      <div class="story-text">
+        <p>Founded in 2020, Threadly started with a simple mission: to make premium fashion accessible to everyone. What began as a small boutique has grown into a thriving online platform serving thousands of fashion enthusiasts across India.</p>
+        
+        <p>We believe that fashion is not just about clothes—it's about expressing yourself, feeling confident, and celebrating your unique style. Our carefully curated collection brings together the best designers and brands, ensuring quality and style in every piece.</p>
+        
+        <p>Today, Threadly is proud to be India's fastest-growing fashion e-commerce platform, trusted by over 100,000+ customers for their fashion needs.</p>
+      </div>
+      
+      <div class="story-stats">
+        <div class="stat-item">
+          <h3>100K+</h3>
+          <p>Happy Customers</p>
+        </div>
+        <div class="stat-item">
+          <h3>50K+</h3>
+          <p>Products</p>
+        </div>
+        <div class="stat-item">
+          <h3>500+</h3>
+          <p>Brands</p>
+        </div>
+        <div class="stat-item">
+          <h3>24/7</h3>
+          <p>Support</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VALUES SECTION -->
+<section class="company-section mission-section">
+  <div class="section-container">
+    <h2>Our Mission & Values</h2>
+    
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">
+          <i class="fas fa-bullseye"></i>
+        </div>
+        <h3>Our Mission</h3>
+        <p>To democratize fashion by offering high-quality, affordable, and diverse clothing options to everyone, making style accessible and inclusive for all.</p>
+      </div>
+      
+      <div class="value-card">
+        <div class="value-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <h3>Sustainability</h3>
+        <p>We're committed to sustainable fashion practices, from eco-friendly packaging to partnering with ethical suppliers who share our values.</p>
+      </div>
+      
+      <div class="value-card">
+        <div class="value-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3>Customer First</h3>
+        <p>Our customers are at the heart of everything we do. We listen, adapt, and continuously improve to exceed your expectations.</p>
+      </div>
+      
+      <div class="value-card">
+        <div class="value-icon">
+          <i class="fas fa-star"></i>
+        </div>
+        <h3>Quality</h3>
+        <p>We maintain the highest standards in every product we offer. Quality is never compromised at Threadly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM SECTION -->
+<section class="company-section team-section">
+  <div class="section-container">
+    <h2>Meet Our Team</h2>
+    <p class="section-subtitle">Passionate individuals united by a love for fashion</p>
+    
+    <div class="team-grid">
+      <div class="team-member">
+        <div class="member-image">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop" alt="CEO">
+        </div>
+        <h4>Sarah Johnson</h4>
+        <p class="member-role">Founder & CEO</p>
+        <p class="member-bio">Fashion entrepreneur with 15 years of industry experience</p>
+      </div>
+      
+      <div class="team-member">
+        <div class="member-image">
+          <img src="https://images.unsplash.com/photo-1494790108755-2616b612b665?w=300&h=300&fit=crop" alt="COO">
+        </div>
+        <h4>Michael Chen</h4>
+        <p class="member-role">Chief Operating Officer</p>
+        <p class="member-bio">Operations expert dedicated to customer satisfaction</p>
+      </div>
+      
+      <div class="team-member">
+        <div class="member-image">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop" alt="CTO">
+        </div>
+        <h4>Emma Williams</h4>
+        <p class="member-role">Chief Technology Officer</p>
+        <p class="member-bio">Tech innovator making fashion shopping seamless</p>
+      </div>
+      
+      <div class="team-member">
+        <div class="member-image">
+          <img src="https://images.unsplash.com/photo-1507598914446-f11f2f881a42?w=300&h=300&fit=crop" alt="Designer">
+        </div>
+        <h4>Rahul Kumar</h4>
+        <p class="member-role">Head of Design</p>
+        <p class="member-bio">Visionary designer curating collections with passion</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY POLICY SECTION -->
+<section class="company-section" id="privacy">
+  <div class="section-container">
+    <h2>Privacy Policy</h2>
+    <p class="section-subtitle">How we protect your information</p>
+    
+    <div class="policy-content">
+      <h3>Information We Collect</h3>
+      <p>We collect information you provide directly to us, such as when you create an account, make a purchase, or contact our support team. This may include your name, email address, phone number, shipping address, and payment information.</p>
+      
+      <h3>How We Use Your Information</h3>
+      <p>We use your information to:</p>
+      <ul>
+        <li>Process and fulfill your orders</li>
+        <li>Send you promotional emails and updates (with your consent)</li>
+        <li>Improve our website and customer service</li>
+        <li>Prevent fraud and maintain security</li>
+        <li>Comply with legal obligations</li>
+      </ul>
+      
+      <h3>Information Sharing</h3>
+      <p>We do not sell your personal information to third parties. We may share information with trusted partners who help us operate our website and conduct our business, under strict confidentiality agreements.</p>
+      
+      <h3>Data Security</h3>
+      <p>We employ industry-standard security measures to protect your personal information, including SSL encryption for all transactions. However, no method of transmission over the internet is 100% secure.</p>
+      
+      <h3>Your Rights</h3>
+      <p>You have the right to access, correct, or delete your personal information. You can also opt-out of marketing communications at any time by clicking the unsubscribe link in our emails.</p>
+      
+      <h3>Cookies</h3>
+      <p>We use cookies to enhance your browsing experience and remember your preferences. You can control cookie settings in your browser.</p>
+      
+      <h3>Policy Updates</h3>
+      <p>We may update this privacy policy from time to time. Changes will be posted on this page with an updated effective date.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TERMS OF SERVICE SECTION -->
+<section class="company-section" id="terms">
+  <div class="section-container">
+    <h2>Terms of Service</h2>
+    <p class="section-subtitle">Our terms and conditions</p>
+    
+    <div class="policy-content">
+      <h3>Acceptance of Terms</h3>
+      <p>By accessing and using the Threadly website, you accept and agree to be bound by the terms and provision of this agreement.</p>
+      
+      <h3>License and Access</h3>
+      <p>We grant you a limited license to access and use our website for personal, non-commercial purposes. You may not reproduce, distribute, or transmit content without our written permission.</p>
+      
+      <h3>User Responsibilities</h3>
+      <p>You are responsible for maintaining the confidentiality of your account information and password. You agree to accept responsibility for all activities that occur under your account.</p>
+      
+      <h3>Product Information</h3>
+      <p>We strive to provide accurate product descriptions and prices, but we do not guarantee accuracy. We reserve the right to correct any errors or omissions.</p>
+      
+      <h3>Limitation of Liability</h3>
+      <p>Threadly shall not be liable for any indirect, incidental, special, or consequential damages resulting from your use or inability to use our website or services.</p>
+      
+      <h3>Dispute Resolution</h3>
+      <p>Any disputes arising from your use of our website shall be governed by the laws of India and resolved through appropriate legal channels.</p>
+      
+      <h3>Prohibited Activities</h3>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Violate any applicable laws or regulations</li>
+        <li>Infringe on intellectual property rights</li>
+        <li>Engage in unauthorized access or hacking</li>
+        <li>Post abusive, vulgar, or threatening content</li>
+        <li>Spam or send unsolicited messages</li>
+      </ul>
+      
+      <h3>Third-Party Links</h3>
+      <p>Our website may contain links to third-party websites. We are not responsible for the content or practices of these external sites.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG SECTION -->
+<section class="company-section" id="blog">
+  <div class="section-container">
+    <h2>Fashion Blog</h2>
+    <p class="section-subtitle">Tips, trends, and style inspiration</p>
+    
+    <div class="blog-grid">
+      <article class="blog-card">
+        <div class="blog-image">
+          <img src="https://images.unsplash.com/photo-1488146543805-8f56f8cedd08?w=400&h=250&fit=crop" alt="Blog">
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-date">March 15, 2025</span>
+            <span class="blog-category">Fashion Tips</span>
+          </div>
+          <h3>5 Essential Wardrobe Staples Every Man Should Have</h3>
+          <p>Discover the timeless pieces that form the foundation of any stylish wardrobe. From classic jeans to crisp white shirts, we break down the essentials.</p>
+          <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      
+      <article class="blog-card">
+        <div class="blog-image">
+          <img src="https://images.unsplash.com/photo-1515623886410-f3adc1e4fd5d?w=400&h=250&fit=crop" alt="Blog">
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-date">March 10, 2025</span>
+            <span class="blog-category">Trends</span>
+          </div>
+          <h3>Spring Fashion Trends 2025: What's Hot This Season</h3>
+          <p>Get ahead of the curve with this season's hottest fashion trends. From vibrant colors to sustainable fabrics, see what's making a statement.</p>
+          <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      
+      <article class="blog-card">
+        <div class="blog-image">
+          <img src="https://images.unsplash.com/photo-1595938591328-f3e7c637d73f?w=400&h=250&fit=crop" alt="Blog">
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-date">March 5, 2025</span>
+            <span class="blog-category">Shopping Guide</span>
+          </div>
+          <h3>How to Find Your Perfect Fit: A Comprehensive Guide</h3>
+          <p>Understanding your body type and measurements is key to finding clothes that fit perfectly. Learn our expert tips for finding the right size.</p>
+          <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ck-footer">
+  <div class="footer-columns">
+    <div class="column">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="products.html">All Products</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="support.html">Contact Us</a></li>
+        <li><a href="support.html#returns">Returns</a></li>
+        <li><a href="support.html#faqs">FAQs</a></li>
+        <li><a href="support.html#shipping">Shipping Info</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="company.html">About Us</a></li>
+        <li><a href="company.html#privacy">Privacy Policy</a></li>
+        <li><a href="company.html#terms">Terms of Service</a></li>
+        <li><a href="company.html#blog">Blog</a></li>
+      </ul>
+    </div>
+    <div class="column subscribe">
+      <h3>Newsletter</h3>
+      <form class="subscribe-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="newsletter-note">Get exclusive deals & updates</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Threadly. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/database.js"></script>
+<script src="js/main.js"></script>
+<script src="js/company.js"></script>
+</body>
+</html>

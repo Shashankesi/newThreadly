@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - Threadly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-page">
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="index.html" class="logo" title="Threadly Home">
+    <img src="image/threadly.png" alt="Threadly Logo">
+  </a>
+  <div class="nav-center">
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="men.html">Men</a>
+      <a href="women.html">Women</a>
+      <a href="accessories.html">Accessories</a>
+    </nav>
+    <form class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button type="submit" title="Search"><i class="fas fa-search"></i></button>
+    </form>
+  </div>
+  <div class="nav-right">
+    <div class="nav-icons">
+      <button class="wishlist-btn" title="Wishlist">
+        <i class="fas fa-heart"></i>
+        <span class="wishlist-count">0</span>
+      </button>
+      <a href="cart-new.html" class="cart-icon" title="Shopping Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartItemCount">0</span>
+      </a>
+    </div>
+    <div class="auth-buttons" id="authButtons">
+      <a href="signin-enhanced.html" class="btn-signin">Sign In</a>
+      <a href="signup-enhanced.html" class="btn-signup">Sign Up</a>
+    </div>
+    <div class="user-info hidden" id="userInfo"></div>
+  </div>
+</header>
+
+<main class="auth-page-main">
+  <div class="auth-page-wrapper">
+    <div class="auth-form-container">
+      <form class="auth-form" id="signupForm" onsubmit="handleSignUp(event)">
+        <div class="form-header">
+          <h1>Sign Up</h1>
+          <p>And enjoy life during the time you just saved!</p>
+        </div>
+
+        <div class="social-top">
+          <button type="button" class="social-btn" onclick="signUpWithGoogle()" aria-label="Sign up with Google"><i class="fab fa-google"></i> Sign up with Google</button>
+          <button type="button" class="social-btn" onclick="signUpWithFacebook()" aria-label="Sign up with Facebook"><i class="fab fa-facebook-f"></i> Sign up with Facebook</button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Doe" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Min 8 characters" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" required />
+        </div>
+
+        <div class="terms-checkbox">
+          <input type="checkbox" id="terms" name="terms" required />
+          <label for="terms" class="terms-label">Creating an account means you're okay with our <a href="#">Terms of Service</a> and our <a href="#">Privacy Policy</a></label>
+        </div>
+
+        <button type="submit" class="btn-signup" id="signupBtn">Create an Account</button>
+
+        <p class="signin-link">
+          Already have an account? <a href="signin-enhanced.html">Sign In</a>
+        </p>
+      </form>
+    </div>
+
+    <div class="auth-illustration">
+      <!-- Decorative illustration placeholder; replace with an SVG or image if available -->
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+        <img src="image/auth-illustration.png" alt="Illustration" style="max-width:92%; opacity:0.95; filter:grayscale(0.02);" onerror="this.style.display='none'" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Password strength checker
+    document.getElementById('password').addEventListener('input', function() {
+      const password = this.value;
+      const strengthBar = document.getElementById('strengthBar');
+      let strength = 0;
+
+      if (password.length >= 8) strength += 25;
+      if (password.length >= 12) strength += 25;
+      if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength += 25;
+      if (/[0-9]/.test(password)) strength += 12.5;
+      if (/[!@#$%^&*]/.test(password)) strength += 12.5;
+
+      strengthBar.style.width = strength + '%';
+      
+      if (strength < 50) {
+        strengthBar.style.background = 'var(--secondary-color)';
+      } else if (strength < 75) {
+        strengthBar.style.background = 'var(--warning-color)';
+      } else {
+        strengthBar.style.background = 'var(--success-color)';
+      }
+    });
+
+    function handleSignUp(event) {
+      event.preventDefault();
+
+      const firstName = document.getElementById('firstName').value;
+      const lastName = document.getElementById('lastName').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      // Validation
+      if (password !== confirmPassword) {
+        alert('Passwords do not match!');
+        return;
+      }
+
+      if (password.length < 8) {
+        alert('Password must be at least 8 characters!');
+        return;
+      }
+
+      // Store user data
+      localStorage.setItem('username', firstName + ' ' + lastName);
+      localStorage.setItem('userEmail', email);
+      localStorage.setItem('userPassword', password); // Note: Never store plain passwords in production!
+
+      // In production, send to backend for secure storage
+      alert('Account created successfully!');
+      window.location.href = 'index.html';
+    }
+
+    function signUpWithGoogle() {
+      alert('Google Sign Up - Coming Soon!');
+    }
+
+    function signUpWithFacebook() {
+      alert('Facebook Sign Up - Coming Soon!');
+    }
+  </script>
+  <script type="module" src="js/bg.js"></script>
+</body>
+</html>

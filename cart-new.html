@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - Threadly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="index.html" class="logo" title="Threadly Home">
+    <img src="image/threadly.png" alt="Threadly Logo">
+  </a>
+  <div class="nav-center">
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="men.html">Men</a>
+      <a href="women.html">Women</a>
+      <a href="accessories.html">Accessories</a>
+    </nav>
+    <form class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button type="submit" title="Search"><i class="fas fa-search"></i></button>
+    </form>
+  </div>
+  <div class="nav-right">
+    <div class="nav-icons">
+      <button class="wishlist-btn" title="Wishlist">
+        <i class="fas fa-heart"></i>
+        <span class="wishlist-count">0</span>
+      </button>
+      <a href="cart-new.html" class="cart-icon" title="Shopping Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartItemCount">0</span>
+      </a>
+    </div>
+    <div class="auth-buttons" id="authButtons">
+      <a href="signin-enhanced.html" class="btn-signin">Sign In</a>
+      <a href="signup-enhanced.html" class="btn-signup">Sign Up</a>
+    </div>
+    <div class="user-info hidden" id="userInfo"></div>
+  </div>
+</header>
+
+<!-- CART MAIN CONTENT -->
+<main class="cart-wrapper">
+  <div class="cart-header">
+    <h1>🛒 Shopping Cart</h1>
+    <p id="itemCountText">You have <span id="itemCount">0</span> items in your cart</p>
+  </div>
+
+  <div class="cart-grid">
+    <!-- CART ITEMS SECTION -->
+    <section class="cart-items-section">
+      <h2>Cart Items</h2>
+      <div id="cartItemsList" class="cart-items-list">
+        <!-- Cart items will be populated here by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ORDER SUMMARY SECTION -->
+    <aside class="order-summary">
+      <h2>Order Summary</h2>
+      
+      <div class="summary-row">
+        <label>Subtotal</label>
+        <span id="subtotal">₹0</span>
+      </div>
+
+      <div class="summary-row">
+        <label>Shipping</label>
+        <span id="shipping">Free</span>
+      </div>
+
+      <div class="summary-row">
+        <label>Tax (18%)</label>
+        <span id="tax">₹0</span>
+      </div>
+
+      <div class="summary-row">
+        <label>Discount</label>
+        <span id="discount">₹0</span>
+      </div>
+
+      <div class="summary-row total">
+        <label>Total</label>
+        <span id="totalPrice">₹0</span>
+      </div>
+
+      <div class="promo-code">
+        <input type="text" id="promoCode" class="promo-code-input" placeholder="Enter promo code">
+        <button class="promo-code-btn" onclick="applyPromoCode()">Apply</button>
+      </div>
+      
+      <!-- Available Promo Codes -->
+      <div id="applicablePromos">
+        <p>✨ Available Promo Codes:</p>
+        <div id="promosList"></div>
+      </div>
+
+      <button class="checkout-btn" onclick="openCheckout()" id="checkoutBtn">Proceed to Checkout</button>
+      <a href="products.html" class="continue-shopping-link">Continue Shopping</a>
+    </aside>
+  </div>
+</main>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkoutModal" class="checkout-modal">
+  <div class="checkout-modal-content">
+    <!-- CHECKOUT HEADER -->
+    <div class="checkout-header">
+      <h2>Checkout</h2>
+      <button class="close-btn" onclick="closeCheckout()">&times;</button>
+    </div>
+
+    <!-- CHECKOUT BODY -->
+    <div class="checkout-body">
+      <!-- PAYMENT TABS -->
+      <div class="payment-tabs">
+        <button class="payment-tab active" onclick="switchPaymentTab('card')">
+          <i class="fas fa-credit-card"></i> Card
+        </button>
+        <button class="payment-tab" onclick="switchPaymentTab('upi')">
+          <i class="fas fa-mobile-alt"></i> UPI
+        </button>
+        <button class="payment-tab" onclick="switchPaymentTab('cod')">
+          <i class="fas fa-money-bill"></i> COD
+        </button>
+      </div>
+
+      <!-- CARD PAYMENT FORM -->
+      <form id="cardPaymentForm" class="payment-form active" onsubmit="processPayment(event, 'card')">
+        <div class="card-display">
+          <div class="card-logo">💳 THREADLY</div>
+          <div class="card-number" id="cardNumberDisplay">•••• •••• •••• ••••</div>
+          <div class="card-details">
+            <div class="card-holder">
+              <label>Cardholder Name</label>
+              <span id="cardHolderDisplay">YOUR NAME</span>
+            </div>
+            <div class="card-expiry">
+              <label>Expiry</label>
+              <span id="cardExpiryDisplay">MM/YY</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cardName">Cardholder Name</label>
+          <input type="text" id="cardName" placeholder="John Doe" required oninput="updateCardDisplay()">
+        </div>
+
+        <div class="form-group">
+          <label for="cardNumber">Card Number</label>
+          <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required oninput="formatCardNumber(this); updateCardDisplay()">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cardExpiry">Expiry Date (MM/YY)</label>
+            <input type="text" id="cardExpiry" placeholder="12/25" maxlength="5" required oninput="formatExpiry(this); updateCardDisplay()">
+          </div>
+          <div class="form-group">
+            <label for="cardCvv">CVV</label>
+            <input type="text" id="cardCvv" placeholder="123" maxlength="4" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cardZip">Postal Code</label>
+          <input type="text" id="cardZip" placeholder="110001" required>
+        </div>
+
+        <button type="submit" class="place-order-btn">Pay ₹<span id="payAmount">0</span></button>
+      </form>
+
+      <!-- UPI PAYMENT FORM -->
+      <form id="upiPaymentForm" class="payment-form" onsubmit="processPayment(event, 'upi')">
+        <div class="form-group">
+          <label>Select Payment Method</label>
+          <div class="upi-methods">
+            <div class="upi-option" onclick="selectUPI('googlePay', this)">
+              <input type="radio" name="upiMethod" value="googlePay">
+              <label>Google Pay</label>
+            </div>
+            <div class="upi-option" onclick="selectUPI('phonePe', this)">
+              <input type="radio" name="upiMethod" value="phonePe">
+              <label>PhonePe</label>
+            </div>
+            <div class="upi-option" onclick="selectUPI('paytm', this)">
+              <input type="radio" name="upiMethod" value="paytm">
+              <label>Paytm</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="upiId">UPI ID</label>
+          <input type="text" id="upiId" placeholder="yourname@upi" required>
+        </div>
+
+        <button type="submit" class="place-order-btn">Pay with UPI ₹<span id="upiPayAmount">0</span></button>
+      </form>
+
+      <!-- COD PAYMENT FORM -->
+      <form id="codPaymentForm" class="payment-form" onsubmit="processPayment(event, 'cod')">
+        <div class="billing-section">
+          <h3>Delivery Address</h3>
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="John Doe" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="9876543210" maxlength="10" required>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Full Address</label>
+            <input type="text" id="address" placeholder="123, Main Street, New Delhi" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City</label>
+              <input type="text" id="city" placeholder="New Delhi" required>
+            </div>
+            <div class="form-group">
+              <label for="state">State</label>
+              <input type="text" id="state" placeholder="Delhi" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pincode">Pincode</label>
+            <input type="text" id="pincode" placeholder="110001" maxlength="6" required>
+          </div>
+        </div>
+
+        <p class="cod-note">💵 Pay with Cash on Delivery</p>
+
+        <button type="submit" class="place-order-btn cod">Place Order - Pay on Delivery</button>
+      </form>
+
+      <!-- ORDER CONFIRMATION -->
+      <div id="orderConfirmation" class="order-confirmation">
+        <div class="confirmation-icon">✓</div>
+        <div class="confirmation-message">
+          <h2>Order Placed Successfully!</h2>
+          <p>Thank you for your purchase. Your order is being processed.</p>
+        </div>
+
+        <div class="order-details">
+          <div class="order-detail-row">
+            <span class="order-detail-label">Order ID:</span>
+            <span class="order-detail-value" id="orderId">#THD-2025-000000</span>
+          </div>
+          <div class="order-detail-row">
+            <span class="order-detail-label">Order Date:</span>
+            <span class="order-detail-value" id="orderDate">-</span>
+          </div>
+          <div class="order-detail-row">
+            <span class="order-detail-label">Total Amount:</span>
+            <span class="order-detail-value" id="orderTotal">₹0</span>
+          </div>
+          <div class="order-detail-row">
+            <span class="order-detail-label">Payment Method:</span>
+            <span class="order-detail-value" id="paymentMethod">-</span>
+          </div>
+          <div class="order-detail-row">
+            <span class="order-detail-label">Estimated Delivery:</span>
+            <span class="order-detail-value" id="deliveryDate">-</span>
+          </div>
+        </div>
+
+        <button type="button" class="close-confirmation-btn" onclick="completeOrder()">Continue Shopping</button>
+        <button type="button" class="download-invoice-btn" onclick="downloadInvoice()">📥 Download Invoice</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="ck-footer footer-cart">
+  <div class="footer-columns">
+    <div class="column">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="products.html">All Products</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Shipping Info</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="column subscribe">
+      <h3>Newsletter</h3>
+      <form class="subscribe-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="newsletter-note">Get exclusive deals & updates</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Threadly. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="js/data.js"></script>
+<script src="js/database.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cart-checkout.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist - Threadly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="index.html" class="logo" title="Threadly Home">
+    <img src="image/threadly.png" alt="Threadly Logo">
+  </a>
+  <div class="nav-center">
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="men.html">Men</a>
+      <a href="women.html">Women</a>
+      <a href="accessories.html">Accessories</a>
+    </nav>
+    <form class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button type="submit" title="Search"><i class="fas fa-search"></i></button>
+    </form>
+  </div>
+  <div class="nav-right">
+    <div class="nav-icons">
+      <button class="wishlist-btn" title="Wishlist">
+        <i class="fas fa-heart"></i>
+        <span class="wishlist-count">0</span>
+      </button>
+      <a href="cart-new.html" class="cart-icon" title="Shopping Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartItemCount">0</span>
+      </a>
+    </div>
+    <div class="auth-buttons" id="authButtons">
+      <a href="signin-enhanced.html" class="btn-signin">Sign In</a>
+      <a href="signup-enhanced.html" class="btn-signup">Sign Up</a>
+    </div>
+    <div class="user-info hidden" id="userInfo"></div>
+  </div>
+</header>
+
+<!-- WISHLIST SECTION -->
+<section class="cart-container">
+  <div class="cart-title">
+    <h1>❤️ My Wishlist</h1>
+    <p id="wishlistCount" style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;"></p>
+  </div>
+
+  <div id="wishlistContent">
+    <!-- Wishlist items will be loaded here -->
+  </div>
+</section>
+
+<!-- EMPTY STATE -->
+<div id="emptyWishlist" style="display: none; text-align: center; padding: 4rem 2rem;">
+  <div style="font-size: 4rem; margin-bottom: 1rem;">🤍</div>
+  <h2>Your Wishlist is Empty</h2>
+  <p style="color: #666; margin: 1rem 0 2rem;">Start adding items to your wishlist!</p>
+  <a href="products.html" class="btn" style="display: inline-block; background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600;">
+    Continue Shopping
+  </a>
+</div>
+
+<!-- POPUP -->
+<div id="popup">Item added to cart!</div>
+
+<!-- FOOTER -->
+<footer class="ck-footer">
+  <div class="footer-columns">
+    <div class="column">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="products.html">All Products</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Shipping Info</a></li>
+      </ul>
+    </div>
+    <div class="column">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="column subscribe">
+      <h3>Newsletter</h3>
+      <form class="subscribe-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="newsletter-note">Get exclusive deals & updates</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Threadly. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/database.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Load wishlist items
+  function loadWishlist() {
+    const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+    const wishlistContent = document.getElementById('wishlistContent');
+    const emptyWishlist = document.getElementById('emptyWishlist');
+    const wishlistCount = document.getElementById('wishlistCount');
+
+    if (wishlist.length === 0) {
+      wishlistContent.style.display = 'none';
+      emptyWishlist.style.display = 'block';
+      wishlistCount.textContent = '0 items in wishlist';
+      return;
+    }
+
+    wishlistContent.style.display = 'block';
+    emptyWishlist.style.display = 'none';
+    wishlistCount.textContent = `${wishlist.length} item${wishlist.length !== 1 ? 's' : ''} in wishlist`;
+
+    wishlistContent.innerHTML = `
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem;">
+        ${wishlist.map(product => `
+          <div class="product-card" data-product-id="${product.id}">
+            <div class="product-image" style="position: relative;">
+              <img src="${product.image}" alt="${product.name}" style="width: 100%; height: 250px; object-fit: cover;">
+              <button class="wishlist-btn-card active" onclick="removeFromWishlist('${product.id}'); loadWishlist();" title="Remove from Wishlist">
+                ❤️
+              </button>
+            </div>
+            <div class="product-info">
+              <div class="product-name">${product.name}</div>
+              <div class="product-rating">
+                <span>${renderStars(product.rating)}</span>
+                <span class="review-count">(${product.reviews} reviews)</span>
+              </div>
+              <div class="product-price">
+                <span class="current-price">₹${product.price}</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1rem;">
+                <button class="btn-add-cart" onclick="addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')})">
+                  Add to Cart
+                </button>
+                <button class="btn-add-cart" onclick="showProductDetail(${JSON.stringify(product).replace(/"/g, '&quot;')})" style="background: linear-gradient(135deg, #004e89, #1e7bc1);">
+                  Details
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  // Load wishlist on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    updateUserInfo();
+    updateCartIconCount();
+    updateWishlistCount();
+    loadWishlist();
+  });
+
+  // Update wishlist when products are added/removed
+  window.addEventListener('storage', () => {
+    loadWishlist();
+    updateWishlistCount();
+  });
+</script>
+</body>
+</html>

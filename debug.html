@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Threadly</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .debug-section { background: white; margin: 20px 0; padding: 20px; border-radius: 8px; border: 1px solid #ddd; }
+        .debug-section h3 { margin-top: 0; color: #333; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .info { color: blue; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 4px; overflow-x: auto; }
+        .product-preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+        .product-item { border: 1px solid #eee; padding: 10px; border-radius: 4px; background: white; text-align: center; }
+        .product-item img { width: 100%; height: 100px; object-fit: cover; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Threadly Debug Dashboard</h1>
+    
+    <div class="debug-section">
+        <h3>1. Script Loading Status</h3>
+        <div id="scriptStatus"></div>
+    </div>
+
+    <div class="debug-section">
+        <h3>2. PRODUCTS Object Status</h3>
+        <div id="productsStatus"></div>
+    </div>
+
+    <div class="debug-section">
+        <h3>3. Category Breakdown</h3>
+        <div id="categoryStatus"></div>
+    </div>
+
+    <div class="debug-section">
+        <h3>4. Function Availability</h3>
+        <div id="functionStatus"></div>
+    </div>
+
+    <div class="debug-section">
+        <h3>5. Sample Products Preview</h3>
+        <div id="productPreview"></div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script>
+        function debugSystem() {
+            console.log('Starting debug...');
+            
+            // 1. Script Loading Status
+            const scriptStatus = document.getElementById('scriptStatus');
+            let scriptHtml = '';
+            
+            if (typeof PRODUCTS !== 'undefined') {
+                scriptHtml += '<div class="success">✅ data.js loaded successfully</div>';
+            } else {
+                scriptHtml += '<div class="error">❌ data.js failed to load</div>';
+            }
+            
+            if (typeof initializeDatabase === 'function') {
+                scriptHtml += '<div class="success">✅ database.js loaded successfully</div>';
+            } else {
+                scriptHtml += '<div class="error">❌ database.js failed to load</div>';
+            }
+            
+            if (typeof renderProducts === 'function') {
+                scriptHtml += '<div class="success">✅ script.js loaded successfully</div>';
+            } else {
+                scriptHtml += '<div class="error">❌ script.js failed to load</div>';
+            }
+            
+            scriptStatus.innerHTML = scriptHtml;
+
+            // 2. PRODUCTS Object Status
+            const productsStatus = document.getElementById('productsStatus');
+            if (typeof PRODUCTS !== 'undefined') {
+                const totalProducts = Object.values(PRODUCTS).reduce((sum, products) => sum + products.length, 0);
+                productsStatus.innerHTML = `
+                    <div class="success">✅ PRODUCTS object is available</div>
+                    <div class="info">📊 Total products: ${totalProducts}</div>
+                    <pre>${JSON.stringify(Object.keys(PRODUCTS), null, 2)}</pre>
+                `;
+            } else {
+                productsStatus.innerHTML = '<div class="error">❌ PRODUCTS object is not available</div>';
+            }
+
+            // 3. Category Breakdown
+            const categoryStatus = document.getElementById('categoryStatus');
+            if (typeof PRODUCTS !== 'undefined') {
+                let categoryHtml = '';
+                for (const [category, products] of Object.entries(PRODUCTS)) {
+                    categoryHtml += `
+                        <div class="info">
+                            📂 <strong>${category}</strong>: ${products.length} products
+                        </div>
+                    `;
+                }
+                categoryStatus.innerHTML = categoryHtml;
+            } else {
+                categoryStatus.innerHTML = '<div class="error">❌ No categories available</div>';
+            }
+
+            // 4. Function Availability
+            const functionStatus = document.getElementById('functionStatus');
+            const functions = [
+                'getProductsByCategory',
+                'renderProducts', 
+                'addToCart',
+                'updateUserInfo',
+                'updateCartIconCount'
+            ];
+            
+            let functionHtml = '';
+            functions.forEach(funcName => {
+                if (typeof window[funcName] === 'function') {
+                    functionHtml += `<div class="success">✅ ${funcName} is available</div>`;
+                } else {
+                    functionHtml += `<div class="error">❌ ${funcName} is not available</div>`;
+                }
+            });
+            functionStatus.innerHTML = functionHtml;
+
+            // 5. Sample Products Preview
+            const productPreview = document.getElementById('productPreview');
+            if (typeof PRODUCTS !== 'undefined') {
+                let previewHtml = '';
+                
+                // Show 3 products from each category
+                for (const [category, products] of Object.entries(PRODUCTS)) {
+                    if (products.length > 0) {
+                        previewHtml += `<h4>${category} (showing first 3):</h4>`;
+                        previewHtml += '<div class="product-preview">';
+                        
+                        products.slice(0, 3).forEach(product => {
+                            previewHtml += `
+                                <div class="product-item">
+                                    <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/150x100?text=No+Image'">
+                                    <div><strong>${product.name}</strong></div>
+                                    <div>₹${product.price}</div>
+                                </div>
+                            `;
+                        });
+                        
+                        previewHtml += '</div>';
+                    }
+                }
+                productPreview.innerHTML = previewHtml;
+            } else {
+                productPreview.innerHTML = '<div class="error">❌ No products to preview</div>';
+            }
+        }
+
+        // Run debug after a short delay to ensure all scripts are loaded
+        setTimeout(debugSystem, 500);
+        
+        // Also run on DOM ready
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(debugSystem, 100);
+        });
+    </script>
+</body>
+</html>
